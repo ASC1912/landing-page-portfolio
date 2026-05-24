@@ -1,0 +1,310 @@
+/* ==========================================
+   01. VARIÁVEIS E RESET
+   ========================================== */
+:root {
+  --bg-primary: #0a0e17;
+  --bg-card: #131722;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b8c4;
+  --accent-color: #7aa7ff;
+  --border-color: #1f293d;
+  --btn-text: #0a0e17;
+  --font-main: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================
+   TEMA CLARO (Adaptação Nativa)
+   ========================================== */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #f0f4f8;
+    --bg-card: #ffffff;
+    --text-primary: #1a202c;
+    --text-secondary: #4a5568;
+    --accent-color: #2b6cb0;
+    --border-color: #cbd5e1;
+    --btn-text: #ffffff;
+  }
+}
+
+/* ==========================================
+   02. ESTILOS BASE E TIPOGRAFIA
+   ========================================== */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+section {
+  scroll-margin-top: 100px;
+  margin-bottom: 3rem;
+  background-color: var(--bg-card);
+  padding: 2rem;
+  border-radius: 16px;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ==========================================
+   03. CABEÇALHO E NAVEGAÇÃO
+   ========================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+header nav strong {
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+header nav a {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+header nav a:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================
+   04. SEÇÃO SOBRE MIM (Profile Card)
+   ========================================== */
+
+#sobre {
+  max-width: 800px;
+  margin: 0 auto;
+  margin-bottom: 3rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#sobre .intro-text {
+  color: var(--accent-color);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#sobre h1 {
+  font-size: 2.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#sobre p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  max-width: 600px;
+}
+
+#sobre p strong {
+  color: var(--text-primary);
+}
+
+.btn-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent-color);
+  color: var(--btn-text);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+/* ==========================================
+   05. PRODUÇÃO TECNOLÓGICA (CSS Grid com Imagens)
+   ========================================== */
+
+#atividades h2 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 2rem;
+}
+
+.grid-atividades {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.card-activity {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-activity:hover {
+  transform: translateY(-5px);
+}
+
+.destaque {
+  grid-column: 1 / -1;
+}
+
+.img-card {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.destaque .img-card {
+  height: 280px;
+}
+
+.card-conteudo {
+  padding: 2rem;
+}
+
+.card-activity h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-activity p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.link-projeto {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 2px;
+}
+
+.link-projeto:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================
+   06. RODAPÉ (Footer)
+   ========================================== */
+#rodape {
+  text-align: center;
+  padding: 3rem 0;
+  margin-top: 4rem;
+  border-top: 1px solid var(--border-color);
+}
+
+#rodape p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.links-rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.links-rodape a,
+.links-rodape .email-texto {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.links-rodape a:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================
+   07. RESPONSIVIDADE (Telas Menores que 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #sobre {
+    padding: 2.5rem 1.5rem;
+  }
+
+  #sobre p {
+    padding: 0 1rem;
+  }
+
+  #sobre h1 {
+    font-size: 2rem;
+  }
+
+  .grid-atividades {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   08. ACESSIBILIDADE E FOCO (Teclado)
+   ========================================== */
+:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
